@@ -72,7 +72,8 @@ Desktop.ini
 
 # IDE files
 .idea/
-.vscode/
+/.vscode/*
+!/.vscode/extensions.json
 *.swp
 *.swo
 .vs/
@@ -124,3 +125,9 @@ mlflow_server/mlruns/
 *.pptx
 *.pdf
 
+# kilo code
+
+.kilo/worktrees/
+.kilo/plans/
+.kilo/plan/
+.kilo/agent-manager.json

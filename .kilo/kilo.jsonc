@@ -1,0 +1,55 @@
+{
+  "$schema": "https://app.kilo.ai/config.json",
+
+  "snapshot": true,
+
+  "share": "disabled",
+
+  // Kilo 7.8.40 does not support warming or automations in this runtime.
+  // Preserve the preference for both to remain disabled when upgrading.
+
+  "compaction": {
+    "auto": true
+  },
+
+  // The 7.8.40 loader requires the singular V1 key; last match wins.
+  "permission": {
+    "read": {
+      "*": "allow",
+      "*.env": "deny",
+      "*.env.*": "deny",
+      "*.pem": "deny",
+      "*.key": "deny"
+    },
+    "glob": "allow",
+    "grep": "allow",
+    "skill": "allow",
+    "edit": "ask",
+    "bash": "ask",
+    "task": "ask",
+    "external_directory": "ask",
+    "websearch": "ask",
+    "webfetch": "ask"
+  },
+
+  "lsp": true,
+
+  "watcher": {
+    "ignore": [
+      "**/.git/**",
+      "**/node_modules/**",
+      "**/.venv/**",
+      "**/venv/**",
+      "**/__pycache__/**",
+      "**/.pytest_cache/**",
+      "**/.mypy_cache/**",
+      "**/.ruff_cache/**",
+      "**/dist/**",
+      "**/build/**",
+      "**/coverage/**"
+    ]
+  },
+  "commit_message": {
+    "prompt": "Generate exactly one concise Git commit subject in English using the format <type>: <description>. Use a lowercase type such as feat, fix, docs, refactor, test, chore, or perf. Put the type first, followed by a colon and a space, then a short imperative description. Do not add a scope, period, quotes, body, or markdown. Example: feat: add fuel consumption prediction report"
+  }
+}
